@@ -1,0 +1,104 @@
+[
+  {
+    "model_key": "logistic_regression",
+    "model_name": "Logistic Regression",
+    "cv_roc_auc_mean": 0.9968124448531834,
+    "cv_roc_auc_std": 9.223569342517577e-05,
+    "test_accuracy": 0.9937942693287112,
+    "test_precision_phishing": 0.9996924181063208,
+    "test_recall_phishing": 0.985645691180187,
+    "test_f1_phishing": 0.9926193627201466,
+    "test_roc_auc_phishing": 0.9973608070323107,
+    "confusion_matrix": [
+      [
+        19501,
+        284
+      ],
+      [
+        6,
+        26940
+      ]
+    ],
+    "best_parameters": {
+      "classifier__C": 1.0
+    },
+    "model_file": "logistic_regression.joblib"
+  },
+  {
+    "model_key": "decision_tree",
+    "model_name": "Decision Tree",
+    "cv_roc_auc_mean": 0.9967756296723941,
+    "cv_roc_auc_std": 0.00022658583434822204,
+    "test_accuracy": 0.9959769745993023,
+    "test_precision_phishing": 0.9982710399186372,
+    "test_recall_phishing": 0.9922163254991155,
+    "test_f1_phishing": 0.995234474017744,
+    "test_roc_auc_phishing": 0.9976963248936309,
+    "confusion_matrix": [
+      [
+        19631,
+        154
+      ],
+      [
+        34,
+        26912
+      ]
+    ],
+    "best_parameters": {
+      "max_depth": 20,
+      "min_samples_leaf": 5
+    },
+    "model_file": "decision_tree.joblib"
+  },
+  {
+    "model_key": "random_forest",
+    "model_name": "Random Forest",
+    "cv_roc_auc_mean": 0.9975340522241476,
+    "cv_roc_auc_std": 0.0001685374317441619,
+    "test_accuracy": 0.9963621578823479,
+    "test_precision_phishing": 0.9992364469330618,
+    "test_recall_phishing": 0.9921657821582006,
+    "test_f1_phishing": 0.9956885620086229,
+    "test_roc_auc_phishing": 0.9983145889116283,
+    "confusion_matrix": [
+      [
+        19630,
+        155
+      ],
+      [
+        15,
+        26931
+      ]
+    ],
+    "best_parameters": {
+      "max_depth": 20,
+      "min_samples_leaf": 5
+    },
+    "model_file": "random_forest.joblib"
+  },
+  {
+    "model_key": "linear_svm",
+    "model_name": "Support Vector Machine (linear)",
+    "cv_roc_auc_mean": 0.9968097640733428,
+    "cv_roc_auc_std": 0.00017797852964185546,
+    "test_accuracy": 0.9932806916179838,
+    "test_precision_phishing": 1.0,
+    "test_recall_phishing": 0.984129390952742,
+    "test_f1_phishing": 0.9920012227430202,
+    "test_roc_auc_phishing": 0.9973204432620613,
+    "confusion_matrix": [
+      [
+        19471,
+        314
+      ],
+      [
+        0,
+        26946
+      ]
+    ],
+    "best_parameters": {
+      "classifier__C": 0.1
+    },
+    "model_file": "linear_svm.joblib"
+  }
+]

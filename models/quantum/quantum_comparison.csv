@@ -1,0 +1,3 @@
+model_name,test_records,test_accuracy,test_precision_phishing,test_recall_phishing,test_f1_phishing,test_roc_auc_phishing,fit_seconds,predict_seconds
+QSVC (ZZ fidelity kernel),64,0.859375,0.8285714285714286,0.90625,0.8656716417910447,0.8701171875,8.902661600004649,20.77455750000081
+Classical RBF SVC,64,0.859375,1.0,0.71875,0.8363636363636363,0.97265625,0.0029377999890130013,0.0026978999958373606

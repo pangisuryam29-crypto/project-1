@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Test and tooling
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and local data
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+
+# UCI source downloads and generated training tables are large and reproducible
+data/raw/*.csv
+data/processed/*.csv
+
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

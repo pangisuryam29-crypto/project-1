@@ -1,0 +1,117 @@
+{
+  "run": {
+    "model_schema_version": "quantum-qsvc-v1",
+    "feature_schema_version": "url-only-v1",
+    "feature_names": [
+      "url_length",
+      "subdomain_count",
+      "https_scheme",
+      "hostname_is_ip"
+    ],
+    "label_mapping": {
+      "0": "phishing",
+      "1": "legitimate"
+    },
+    "dataset": "PhiUSIIL URL-only",
+    "source_partitions": "existing domain-disjoint train/test CSVs",
+    "versions": {
+      "qiskit": "2.6.2",
+      "qiskit-machine-learning": "0.9.1",
+      "scikit-learn": "1.9.1"
+    },
+    "simulator": "Qiskit StatevectorSampler (local, no paid hardware)",
+    "feature_map": "ZZFeatureMap via qiskit.circuit.library.zz_feature_map",
+    "feature_map_reps": 1,
+    "feature_map_entanglement": "linear",
+    "qubits": 4,
+    "shots": 256,
+    "random_state": 42,
+    "qsvc_c": 1.0,
+    "training_records": 64,
+    "test_records": 64,
+    "samples_per_class": {
+      "training": 32,
+      "test": 32
+    },
+    "preprocessing": "StandardScaler fit on quantum training sample; angles=pi*tanh(z)",
+    "preprocessing_fit_seconds": 0.0023985000007087365,
+    "kernel_fit_seconds": 8.90026310000394,
+    "predict_seconds": 20.77455750000081,
+    "feature_map_depth": 11,
+    "feature_map_operations": {
+      "p": 7,
+      "cx": 6,
+      "h": 4
+    },
+    "kernel_matrix_entries_requested": {
+      "training": 4096,
+      "test": 4096
+    },
+    "model_file": "qsvc.joblib",
+    "test_metrics": {
+      "model_name": "QSVC (ZZ fidelity kernel)",
+      "test_records": 64,
+      "test_accuracy": 0.859375,
+      "test_precision_phishing": 0.8285714285714286,
+      "test_recall_phishing": 0.90625,
+      "test_f1_phishing": 0.8656716417910447,
+      "test_roc_auc_phishing": 0.8701171875,
+      "confusion_matrix": [
+        [
+          29,
+          3
+        ],
+        [
+          6,
+          26
+        ]
+      ],
+      "fit_seconds": 8.902661600004649,
+      "predict_seconds": 20.77455750000081
+    }
+  },
+  "models": [
+    {
+      "model_name": "QSVC (ZZ fidelity kernel)",
+      "test_records": 64,
+      "test_accuracy": 0.859375,
+      "test_precision_phishing": 0.8285714285714286,
+      "test_recall_phishing": 0.90625,
+      "test_f1_phishing": 0.8656716417910447,
+      "test_roc_auc_phishing": 0.8701171875,
+      "confusion_matrix": [
+        [
+          29,
+          3
+        ],
+        [
+          6,
+          26
+        ]
+      ],
+      "fit_seconds": 8.902661600004649,
+      "predict_seconds": 20.77455750000081
+    },
+    {
+      "model_name": "Classical RBF SVC",
+      "test_records": 64,
+      "test_accuracy": 0.859375,
+      "test_precision_phishing": 1.0,
+      "test_recall_phishing": 0.71875,
+      "test_f1_phishing": 0.8363636363636363,
+      "test_roc_auc_phishing": 0.97265625,
+      "confusion_matrix": [
+        [
+          23,
+          9
+        ],
+        [
+          0,
+          32
+        ]
+      ],
+      "fit_seconds": 0.0029377999890130013,
+      "predict_seconds": 0.0026978999958373606
+    }
+  ]
+}

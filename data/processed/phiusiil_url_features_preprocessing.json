@@ -1,0 +1,58 @@
+{
+  "dataset": "phiusiil",
+  "source": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+  "feature_schema_version": "url-only-v1",
+  "feature_columns": [
+    "url_length",
+    "domain_length",
+    "port",
+    "port_present",
+    "subdomain_count",
+    "https_scheme",
+    "hostname_is_ip",
+    "dot_count",
+    "hyphen_count",
+    "special_character_count",
+    "digit_count",
+    "suspicious_pattern_count",
+    "path_length",
+    "query_parameter_count",
+    "hostname_label_count",
+    "has_at_symbol",
+    "has_double_slash_path",
+    "has_punycode_hostname",
+    "has_percent_encoding",
+    "has_https_token_in_hostname",
+    "has_userinfo",
+    "has_many_subdomains"
+  ],
+  "group_source": "Domain",
+  "group_id_hash": "sha256",
+  "target_column": "label",
+  "label_mapping": {
+    "0": "phishing",
+    "1": "legitimate"
+  },
+  "rows_without_target_or_url_removed": 0,
+  "invalid_url_records_removed": 1,
+  "invalid_url_source_row_indices": [
+    172516
+  ],
+  "invalid_url_reasons": {
+    "Hostname is not a valid internationalized domain name.": 1
+  },
+  "class_distribution_after_cleaning": {
+    "phishing": 100944,
+    "legitimate": 134850
+  },
+  "split_strategy": "group_shuffle_split:Domain",
+  "train_group_count": 176068,
+  "test_group_count": 44017,
+  "overlapping_group_count": 0,
+  "test_size_requested": 0.2,
+  "random_state": 42,
+  "train_records": 189063,
+  "test_records": 46731,
+  "train_group_file": "phiusiil_url_features_train_groups.csv",
+  "test_group_file": "phiusiil_url_features_test_groups.csv"
+}

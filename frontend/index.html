@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Local URL phishing analysis with classical and quantum machine learning."
+    >
+    <meta name="api-base" content="http://127.0.0.1:8000">
+    <meta name="theme-color" content="#080b14">
+    <title>Sentinel | URL Security Console</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#dashboard" data-page="dashboard" aria-label="Sentinel dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 3.5 34 9v9.2c0 8.5-5.8 15.1-14 18.3C11.8 33.3 6 26.7 6 18.2V9l14-5.5Z" stroke="currentColor" stroke-width="1.7"/>
+              <path d="m13.5 20.5 4.1 4.1 9.2-9.2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>SENTINEL</strong>
+            <small>URL SECURITY CONSOLE</small>
+          </span>
+        </a>
+
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="primary-nav">
+          <a class="nav-link is-active" href="#dashboard" data-page="dashboard">
+            <span class="nav-icon" aria-hidden="true">▦</span><span>Dashboard</span>
+          </a>
+          <a class="nav-link" href="#scanner" data-page="scanner">
+            <span class="nav-icon" aria-hidden="true">⌕</span><span>URL Scanner</span>
+            <span class="nav-pulse" aria-hidden="true"></span>
+          </a>
+          <a class="nav-link" href="#results" data-page="results">
+            <span class="nav-icon" aria-hidden="true">◉</span><span>Detection Results</span>
+          </a>
+          <a class="nav-link" href="#quantum" data-page="quantum">
+            <span class="nav-icon" aria-hidden="true">⌘</span><span>Quantum ML Lab</span>
+          </a>
+          <a class="nav-link" href="#comparison" data-page="comparison">
+            <span class="nav-icon" aria-hidden="true">▥</span><span>Model Comparison</span>
+          </a>
+          <a class="nav-link" href="#history" data-page="history">
+            <span class="nav-icon" aria-hidden="true">◷</span><span>Scan History</span>
+          </a>
+          <a class="nav-link" href="#reports" data-page="reports">
+            <span class="nav-icon" aria-hidden="true">⇩</span><span>Reports</span>
+          </a>
+        </nav>
+
+        <div class="nav-caption nav-caption-about">PROJECT</div>
+        <nav class="primary-nav">
+          <a class="nav-link" href="#about" data-page="about">
+            <span class="nav-icon" aria-hidden="true">ⓘ</span><span>About Project</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="system-card">
+            <span class="system-orb" aria-hidden="true"></span>
+            <div>
+              <strong>LOCAL ANALYSIS</strong>
+              <small>No URL is visited</small>
+            </div>
+          </div>
+          <div class="sidebar-version">PHISHING DETECTION · V1.0</div>
+        </div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" type="button" id="menu-toggle" aria-label="Toggle navigation">
+            <span aria-hidden="true">☰</span>
+          </button>
+          <div class="breadcrumb"><span>SECURITY CENTER</span><b>/</b><strong id="page-title">Dashboard</strong></div>
+          <div class="topbar-actions">
+            <div class="api-status" id="api-status" data-state="checking">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="api-status-text">Connecting to API</span>
+            </div>
+            <button class="button button-quiet" type="button" data-action="refresh">
+              <span aria-hidden="true">↻</span><span>Refresh data</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="content">
+          <section class="page-section is-visible" id="page-dashboard" data-view="dashboard">
+            <div class="page-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span>THREAT MONITORING</div>
+                <h1>Security overview</h1>
+                <p class="page-subtitle">A live view of URL scans and model performance.</p>
+              </div>
+              <button class="button button-primary" type="button" data-action="go-scan">
+                <span aria-hidden="true">＋</span> Scan a URL
+              </button>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric-card metric-cyan">
+                <div class="metric-top"><span>Total scans</span><span class="metric-symbol">↗</span></div>
+                <div class="metric-value" id="stat-total">—</div>
+                <div class="metric-foot">Recorded in local scan history</div>
+                <div class="metric-glow" aria-hidden="true"></div>
+              </article>
+              <article class="metric-card metric-red">
+                <div class="metric-top"><span>Phishing</span><span class="metric-symbol">⌁</span></div>
+                <div class="metric-value" id="stat-phishing">—</div>
+                <div class="metric-foot">Model classification: phishing</div>
+                <div class="metric-glow" aria-hidden="true"></div>
+              </article>
+              <article class="metric-card metric-green">
+                <div class="metric-top"><span>Legitimate</span><span class="metric-symbol">✓</span></div>
+                <div class="metric-value" id="stat-legitimate">—</div>
+                <div class="metric-foot">Model classification: legitimate</div>
+                <div class="metric-glow" aria-hidden="true"></div>
+              </article>
+              <article class="metric-card metric-violet">
+                <div class="metric-top"><span>Uncertain</span><span class="metric-symbol">?</span></div>
+                <div class="metric-value" id="stat-uncertain">—</div>
+                <div class="metric-foot">Models disagree or evidence is limited</div>
+                <div class="metric-glow" aria-hidden="true"></div>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <article class="panel trend-panel">
+                <div class="panel-heading">
+                  <div>
+                    <div class="eyebrow">ACTIVITY</div>
+                    <h2>Detection trend</h2>
+                  </div>
+                  <span class="panel-tag">Recent saved scans</span>
+                </div>
+                <div class="chart-wrap" id="trend-chart" aria-live="polite">
+                  <div class="chart-empty">Loading scan activity…</div>
+                </div>
+              </article>
+              <article class="panel risk-panel">
+                <div class="panel-heading">
+                  <div>
+                    <div class="eyebrow">RULE-BASED INDICATOR</div>
+                    <h2>Risk distribution</h2>
+                  </div>
+                </div>
+                <div class="risk-list" id="risk-distribution">
+                  <div class="chart-empty">Loading risk categories…</div>
+                </div>
+                <p class="panel-note">Rule tally only — not a calibrated probability.</p>
+              </article>
+            </div>
+
+            <article class="panel recent-panel">
+              <div class="panel-heading">
+                <div>
+                  <div class="eyebrow">LATEST ACTIVITY</div>
+                  <h2>Recent scans</h2>
+                </div>
+                <button class="text-button" type="button" data-action="go-history">View history <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>URL</th><th>Classification</th><th>Risk</th><th>Scanned</th><th></th></tr>
+                  </thead>
+                  <tbody id="recent-scans">
+                    <tr><td class="table-empty" colspan="5">Loading scan history…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+
+          <section class="page-section" id="page-scanner" data-view="scanner">
+            <div class="page-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span>LIVE ANALYSIS</div>
+                <h1>URL scanner</h1>
+                <p class="page-subtitle">Analyze URL structure locally. The submitted website is never opened.</p>
+              </div>
+            </div>
+            <div class="scanner-layout">
+              <article class="panel scanner-panel">
+                <div class="scanner-icon" aria-hidden="true">⌕</div>
+                <div class="eyebrow">NEW SCAN</div>
+                <h2>Inspect a URL</h2>
+                <p class="muted-copy">Classical ML and the local quantum model will analyze extracted URL features.</p>
+                <form id="scan-form" class="scan-form">
+                  <label for="url-input">Website URL</label>
+                  <div class="url-input-wrap">
+                    <span class="url-prefix" aria-hidden="true">↗</span>
+                    <input
+                      id="url-input"
+                      name="url"
+                      type="url"
+                      maxlength="8192"
+                      placeholder="https://example.com/login"
+                      autocomplete="url"
+                      required
+                    >
+                  </div>
+                  <div class="input-hint"><span>HTTP or HTTPS only</span><span>Maximum 8,192 characters</span></div>
+                  <button class="button button-primary scan-submit" id="scan-submit" type="submit">
+                    <span class="button-label">Run security scan</span>
+                    <span class="button-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <div class="scan-progress" id="scan-progress" hidden>
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span>Extracting URL features and running available models…</span>
+                  </div>
+                  <div class="inline-message" id="scan-error" role="alert" hidden></div>
+                </form>
+              </article>
+              <aside class="panel scan-safety">
+                <div class="eyebrow">PRIVACY & SAFETY</div>
+                <h3>Analysis stays URL-only</h3>
+                <ul class="safety-list">
+                  <li><span>01</span><div><strong>No network visit</strong><small>We do not resolve or request the submitted domain.</small></div></li>
+                  <li><span>02</span><div><strong>No script execution</strong><small>Only the URL string is parsed for numeric features.</small></div></li>
+                  <li><span>03</span><div><strong>No safe-site guarantee</strong><small>Predictions are screening signals and can be wrong.</small></div></li>
+                </ul>
+              </aside>
+            </div>
+            <article class="panel scanner-last-result" id="scanner-last-result">
+              <div class="panel-heading">
+                <div><div class="eyebrow">LATEST RESULT</div><h2>Last analysis</h2></div>
+                <button class="text-button" type="button" data-action="go-results">Open details <span aria-hidden="true">→</span></button>
+              </div>
+              <div id="scanner-result-preview" class="empty-state compact-empty">
+                <span class="empty-icon" aria-hidden="true">⌁</span>
+                <p>No scan result yet. Submit a URL to see real model output.</p>
+              </div>
+            </article>
+          </section>
+
+          <section class="page-section" id="page-results" data-view="results">
+            <div class="page-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span>EXPLAINABLE OUTPUT</div>
+                <h1>Detection results</h1>
+                <p class="page-subtitle">Model predictions, rule-based risk, and URL features from a real scan.</p>
+              </div>
+              <button class="button button-primary" type="button" data-action="go-scan">＋ New scan</button>
+            </div>
+            <div id="results-content" class="results-content">
+              <div class="panel empty-state">
+                <span class="empty-icon" aria-hidden="true">◉</span>
+                <h2>No scan selected</h2>
+                <p>Run a scan or select a saved record from history to inspect actual results.</p>
+                <button class="button button-secondary" type="button" data-action="go-scan">Open URL scanner</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-section" id="page-quantum" data-view="quantum">
+            <div class="page-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span>EXPERIMENTAL COMPUTING</div>
+                <h1>Quantum ML lab</h1>
+                <p class="page-subtitle">Measured local QSVC experiment compared with a classical RBF-SVC baseline.</p>
+              </div>
+              <span class="status-pill status-local"><span class="status-dot"></span>LOCAL SIMULATOR</span>
+            </div>
+            <div id="quantum-content">
+              <div class="panel empty-state"><span class="spinner"></span><p>Loading saved quantum experiment…</p></div>
+            </div>
+          </section>
+
+          <section class="page-section" id="page-comparison" data-view="comparison">
+            <div class="page-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span>MEASURED PERFORMANCE</div>
+                <h1>Model comparison</h1>
+                <p class="page-subtitle">Evaluation metrics loaded from the saved training reports.</p>
+              </div>
+              <button class="button button-quiet" type="button" data-action="refresh">↻ Refresh metrics</button>
+            </div>
+            <article class="panel comparison-panel">
+              <div class="panel-heading">
+                <div><div class="eyebrow">HELD-OUT TEST METRICS</div><h2>Accuracy & phishing ROC-AUC</h2></div>
+                <span class="panel-tag">Actual evaluation output</span>
+              </div>
+              <div id="model-chart" class="chart-wrap">
+                <div class="chart-empty">Loading model metrics…</div>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading">
+                <div><div class="eyebrow">FULL RESULTS</div><h2>Classifier metrics</h2></div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Model</th><th>Accuracy</th><th>Precision · phishing</th><th>Recall · phishing</th><th>F1 · phishing</th><th>ROC-AUC</th></tr></thead>
+                  <tbody id="comparison-table"><tr><td colspan="6" class="table-empty">Loading measured results…</td></tr></tbody>
+                </table>
+              </div>
+              <p class="panel-note">Classical selection uses grouped training CV. Test metrics are reported only; the small quantum experiment does not demonstrate quantum advantage.</p>
+            </article>
+          </section>
+
+          <section class="page-section" id="page-history" data-view="history">
+            <div class="page-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span>PERSISTED SCANS</div>
+                <h1>Scan history</h1>
+                <p class="page-subtitle">Saved scan records from the local SQLite database.</p>
+              </div>
+              <button class="button button-quiet" type="button" data-action="refresh">↻ Refresh history</button>
+            </div>
+            <article class="panel history-panel">
+              <form id="history-filter-form" class="history-filters">
+                <label for="history-search">Search URL
+                  <input id="history-search" name="search" type="search" maxlength="200" placeholder="Search a saved URL">
+                </label>
+                <label for="history-classification">Classification
+                  <select id="history-classification" name="classification">
+                    <option value="">All classifications</option>
+                    <option value="phishing">Phishing</option>
+                    <option value="legitimate">Legitimate</option>
+                    <option value="uncertain">Uncertain</option>
+                  </select>
+                </label>
+                <label for="history-risk-category">Risk category
+                  <select id="history-risk-category" name="risk_category">
+                    <option value="">All risk levels</option>
+                    <option value="low">Low</option>
+                    <option value="moderate">Moderate</option>
+                    <option value="high">High</option>
+                  </select>
+                </label>
+                <div class="history-filter-actions">
+                  <button class="button button-secondary" type="submit">Apply filters</button>
+                  <button class="button button-quiet" id="history-clear-filters" type="button">Clear</button>
+                </div>
+              </form>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Scan ID</th><th>URL</th><th>Classification</th><th>Risk indicator</th><th>Model agreement</th><th>Timestamp</th><th></th></tr></thead>
+                  <tbody id="history-table"><tr><td colspan="7" class="table-empty">Loading saved scans…</td></tr></tbody>
+                </table>
+              </div>
+              <div class="pagination">
+                <span id="history-count">—</span>
+                <div>
+                  <button class="button button-quiet" id="history-prev" type="button" disabled>← Previous</button>
+                  <button class="button button-quiet" id="history-next" type="button" disabled>Next →</button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="page-section" id="page-reports" data-view="reports">
+            <div class="page-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span>DATA EXPORT</div>
+                <h1>Reports</h1>
+                <p class="page-subtitle">Export real scan history from the backend database.</p>
+              </div>
+            </div>
+            <div class="report-layout">
+              <article class="panel report-card">
+                <div class="report-icon" aria-hidden="true">⇩</div>
+                <div class="eyebrow">CSV + PDF EXPORT</div>
+                <h2>Scan history report</h2>
+                <p class="muted-copy">Download saved scan records as CSV or a detailed PDF with model outputs, feature explanations, and measured evaluation results.</p>
+                <div class="report-meta"><span>Records available</span><strong id="report-total">—</strong></div>
+                <div class="report-actions">
+                  <button class="button button-primary" id="download-csv" type="button" disabled><span>Download CSV</span><span aria-hidden="true">↓</span></button>
+                  <button class="button button-secondary" id="download-pdf" type="button" disabled><span>Download PDF report</span><span aria-hidden="true">↓</span></button>
+                </div>
+                <div class="inline-message" id="report-message" role="status" hidden></div>
+              </article>
+              <article class="panel report-note">
+                <div class="eyebrow">DATA HANDLING</div>
+                <h2>Local database export</h2>
+                <p>Reports use saved records only. URL credentials, paths, query strings, and fragments are omitted from CSV and PDF exports.</p>
+                <div class="note-row"><span class="note-check">✓</span><span>CSV uses <code>/api/reports/csv</code>; PDF uses <code>/api/reports/pdf</code>.</span></div>
+                <div class="note-row"><span class="note-check">✓</span><span>No placeholder scans or fabricated evaluation metrics are included.</span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="page-section" id="page-about" data-view="about">
+            <div class="page-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span>PROJECT INFORMATION</div>
+                <h1>About this project</h1>
+                <p class="page-subtitle">A research prototype for URL-only phishing detection.</p>
+              </div>
+            </div>
+            <article class="panel about-hero">
+              <div class="about-mark" aria-hidden="true">S</div>
+              <div>
+                <div class="eyebrow">FINAL YEAR PROJECT</div>
+                <h2>Quantum-assisted phishing website detection using machine learning</h2>
+                <p>This project compares classical URL-feature classifiers with a small local quantum-kernel experiment. It extracts URL text features only; it does not browse the target website.</p>
+              </div>
+            </article>
+            <div class="about-grid">
+              <article class="panel"><div class="eyebrow">DATA</div><h3>UCI PhiUSIIL</h3><p>URL-only features are generated from the official PhiUSIIL dataset and evaluated with domain-aware partitions.</p></article>
+              <article class="panel"><div class="eyebrow">CLASSICAL MODELS</div><h3>Four classifiers</h3><p>Logistic Regression, Decision Tree, Random Forest, and linear SVM; model selection uses grouped training cross-validation.</p></article>
+              <article class="panel"><div class="eyebrow">QUANTUM MODEL</div><h3>Local QSVC experiment</h3><p>A four-feature ZZ fidelity kernel uses a local Qiskit simulator. The small experiment is not evidence of quantum advantage.</p></article>
+            </div>
+            <div class="disclaimer"><span aria-hidden="true">ⓘ</span><p>Predictions can be wrong. A low risk score or legitimate classification is not a guarantee of safety. HTTPS alone does not establish trustworthiness.</p></div>
+          </section>
+
+          <footer class="page-footer">
+            <span>SENTINEL SECURITY CONSOLE</span>
+            <span>URL-ONLY ANALYSIS <i></i> NO TARGET VISITS</span>
+          </footer>
+        </main>
+      </div>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

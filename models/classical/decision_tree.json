@@ -1,0 +1,63 @@
+{
+  "model_key": "decision_tree",
+  "model_name": "Decision Tree",
+  "model_file": "decision_tree.joblib",
+  "feature_schema_version": "url-only-v1",
+  "feature_names": [
+    "url_length",
+    "domain_length",
+    "port",
+    "port_present",
+    "subdomain_count",
+    "https_scheme",
+    "hostname_is_ip",
+    "dot_count",
+    "hyphen_count",
+    "special_character_count",
+    "digit_count",
+    "suspicious_pattern_count",
+    "path_length",
+    "query_parameter_count",
+    "hostname_label_count",
+    "has_at_symbol",
+    "has_double_slash_path",
+    "has_punycode_hostname",
+    "has_percent_encoding",
+    "has_https_token_in_hostname",
+    "has_userinfo",
+    "has_many_subdomains"
+  ],
+  "label_mapping": {
+    "0": "phishing",
+    "1": "legitimate"
+  },
+  "positive_class": 0,
+  "best_parameters": {
+    "max_depth": 20,
+    "min_samples_leaf": 5
+  },
+  "cv_roc_auc_mean": 0.9967756296723941,
+  "cv_roc_auc_std": 0.00022658583434822204,
+  "cv_strategy": "StratifiedGroupKFold(n_splits=3)",
+  "random_state": 42,
+  "training_records": 189063,
+  "test_records": 46731,
+  "training_group_count": 176068,
+  "test_metrics": {
+    "test_accuracy": 0.9959769745993023,
+    "test_precision_phishing": 0.9982710399186372,
+    "test_recall_phishing": 0.9922163254991155,
+    "test_f1_phishing": 0.995234474017744,
+    "test_roc_auc_phishing": 0.9976963248936309,
+    "confusion_matrix": [
+      [
+        19631,
+        154
+      ],
+      [
+        34,
+        26912
+      ]
+    ]
+  }
+}
